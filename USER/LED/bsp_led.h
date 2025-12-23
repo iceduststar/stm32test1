@@ -1,0 +1,16 @@
+#ifndef _BSP_LED_H_
+#define _BSP_LED_H_
+
+#define LED0_ON 		HAL_GPIO_WritePin(GPIOF,GPIO_PIN_9,GPIO_PIN_RESET);
+#define LED0_OFF 		HAL_GPIO_WritePin(GPIOF,GPIO_PIN_9,GPIO_PIN_SET);
+#define LED0_TOGGLE HAL_GPIO_TogglePin(GPIOF,GPIO_PIN_9);
+#define LED1_ON 		HAL_GPIO_WritePin(GPIOF,GPIO_PIN_10,GPIO_PIN_RESET);
+#define LED1_OFF 		HAL_GPIO_WritePin(GPIOF,GPIO_PIN_10,GPIO_PIN_SET);
+#define LED1_TOGGLE HAL_GPIO_TogglePin(GPIOF,GPIO_PIN_10);
+
+
+#include "stm32f4xx.h"
+
+void LED_GPIO_Init(void);
+
+#endif

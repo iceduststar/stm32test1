@@ -1,0 +1,18 @@
+#include "bsp_led.h"
+
+void LED_GPIO_Init(void)
+{
+	GPIO_InitTypeDef LED_GPIO_Init;
+	
+	__HAL_RCC_GPIOF_CLK_ENABLE();
+	
+	LED_GPIO_Init.Pin=GPIO_PIN_9|GPIO_PIN_10;
+	LED_GPIO_Init.Mode=GPIO_MODE_OUTPUT_PP;
+	LED_GPIO_Init.Pull=GPIO_NOPULL;
+	LED_GPIO_Init.Speed=GPIO_SPEED_FREQ_LOW;
+	
+	HAL_GPIO_Init(GPIOF,&LED_GPIO_Init);
+	
+	LED0_OFF;
+	LED1_OFF;
+}
